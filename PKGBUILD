@@ -8,7 +8,7 @@
 # Contributor: Larry Hajali <larryhaja@gmail.com>
 
 pkgname=calibre
-pkgver=8.7.0
+pkgver=8.8.0
 pkgrel=1
 pkgdesc='Ebook management application'
 arch=(x86_64)
@@ -31,6 +31,7 @@ _pydeps=(apsw
          mechanize
          msgpack
          netifaces
+         onnxruntime
          pdftotext
          pillow
          psutil
@@ -46,7 +47,8 @@ _pydeps=(apsw
          xxhash
          zeroconf
          zstandard)
-depends=(hunspell
+depends=(espeak-ng
+         hunspell
          hyphen
          icu
          jxrlib
@@ -86,7 +88,7 @@ replaces=("${conflicts[@]}")
 _archive="$pkgname-$pkgver"
 source=("https://download.calibre-ebook.com/$pkgver/$_archive.tar.xz"
         "$url/signatures/$_archive.tar.xz.sig")
-sha256sums=('2cfe587e3773d8607fe8bbefbcd77b5cfb816124cac89e491353deb8f2fa9324'
+sha256sums=('f030eb078de561e40a1244071145daafcdcb7f09e2daeba1e29ae2150412ac03'
             'SKIP')
 validpgpkeys=('3CE1780F78DD88DF45194FD706BC317B515ACE7C') # Kovid Goyal (New longer key) <kovid@kovidgoyal.net>
 
