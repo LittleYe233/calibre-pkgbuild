@@ -8,8 +8,8 @@
 # Contributor: Larry Hajali <larryhaja@gmail.com>
 
 pkgname=calibre
-pkgver=8.7.0
-pkgrel=7
+pkgver=8.15.0
+pkgrel=1
 pkgdesc='Ebook management application'
 arch=(x86_64)
 url=https://calibre-ebook.com
@@ -54,7 +54,7 @@ depends=(hunspell
          libstemmer
          libusb
          libwmf
-#        mathjax
+         mathjax
          mtdev
          optipng
          podofo
@@ -85,11 +85,9 @@ conflicts=(calibre-common
 replaces=("${conflicts[@]}")
 _archive="$pkgname-$pkgver"
 source=("https://download.calibre-ebook.com/$pkgver/$_archive.tar.xz"
-        "$url/signatures/$_archive.tar.xz.sig"
-         qt-6.10.patch)
-sha256sums=('2cfe587e3773d8607fe8bbefbcd77b5cfb816124cac89e491353deb8f2fa9324'
-            'SKIP'
-            '5b1b0b0d60400727136e929b941bac0b32125c9636600c2f9ec1a1d7fd74db64')
+        "$url/signatures/$_archive.tar.xz.sig")
+sha256sums=('5a7bfe4bfe1a8de6eef3bf91fa97edf4a6bffec0f5d92b07ebed675d5c7f5eb4'
+            'SKIP')
 validpgpkeys=('3CE1780F78DD88DF45194FD706BC317B515ACE7C') # Kovid Goyal (New longer key) <kovid@kovidgoyal.net>
 
 prepare(){
@@ -102,8 +100,6 @@ prepare(){
 		-i  src/calibre/linux.py
 	# Remove unneeded files
 	rm -f resources/$pkgname-portable.*
-
-        patch -p1 -i ../qt-6.10.patch
 }
 
 build() {
@@ -114,9 +110,7 @@ build() {
 	python setup.py iso3166
         # the liberation fonts directory is deleted later, but this step is necessary to prevent the setup from downloading them
 	python setup.py liberation_fonts --system-liberation_fonts --path-to-liberation_fonts /usr/share/fonts/liberation
-#	MathJax 4 not supported
-#	python setup.py mathjax --system-mathjax --path-to-mathjax /usr/share/mathjax
-	python setup.py mathjax
+	python setup.py mathjax --system-mathjax --path-to-mathjax /usr/share/mathjax
 	python setup.py gui
 }
 
